@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR & Admin, Gov PR — 2026 Deliverables</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0e2622;
+        --ink-soft: #4b5d59;
+        --paper: #f6f7f4;
+        --paper-raise: #ffffff;
+        --teal-deep: #0b3d3a;
+        --teal: #136b63;
+        --teal-glow: #1f9e8f;
+        --gold: #b0904d;
+        --line: #e1e3dc;
+
+        --q1: #2e6fa7;
+        --q1-soft: #e7eff6;
+        --q2: #d98a2b;
+        --q2-soft: #fbf0e1;
+        --q3: #c1352b;
+        --q3-soft: #f9e7e5;
+        --q4: #5f7a3d;
+        --q4-soft: #eef3e5;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--teal-glow);
+        color: #fff;
+      }
+
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Corner brand mark ---------- */
+      .brandmark {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 190px;
+        height: 190px;
+        pointer-events: none;
+        z-index: 40;
+        overflow: hidden;
+      }
+      .brandmark svg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        position: relative;
+        padding: 6.5rem 6vw 4rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.6rem;
+      }
+      .kicker .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal-glow);
+        box-shadow: 0 0 0 4px rgba(31, 158, 143, 0.15);
+      }
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 5vw, 4.1rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--teal-deep);
+        max-width: 16ch;
+      }
+      h1 span {
+        color: var(--gold);
+      }
+      .sub {
+        margin-top: 1.4rem;
+        max-width: 46ch;
+        color: var(--ink-soft);
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+      .header-meta {
+        display: flex;
+        gap: 3rem;
+        margin-top: 3.2rem;
+        flex-wrap: wrap;
+      }
+      .meta-item .num {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 1.9rem;
+        color: var(--teal-deep);
+      }
+      .meta-item .lbl {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 0.2rem;
+      }
+
+      /* ---------- Sticky rail ---------- */
+      .rail-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(246, 247, 244, 0.86);
+        backdrop-filter: blur(14px) saturate(140%);
+        border-bottom: 1px solid var(--line);
+      }
+      .rail {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1.1rem 6vw 0.9rem;
+        position: relative;
+      }
+      .rail-track {
+        position: relative;
+        height: 6px;
+        border-radius: 6px;
+        background: var(--line);
+        display: flex;
+        overflow: hidden;
+      }
+      .rail-seg {
+        flex: 1;
+        position: relative;
+      }
+      .rail-seg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--seg-color);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      .rail-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        border-radius: 6px;
+        background: linear-gradient(
+          90deg,
+          var(--q1),
+          var(--q2) 33%,
+          var(--q3) 66%,
+          var(--q4)
+        );
+        z-index: 2;
+      }
+      .rail-dot {
+        position: absolute;
+        top: 50%;
+        left: 0%;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--paper-raise);
+        border: 3px solid var(--teal-deep);
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        box-shadow: 0 2px 10px rgba(11, 61, 58, 0.35);
+      }
+      .rail-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.85rem;
+      }
+      .rail-q {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-soft);
+      }
+      .rail-q b {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 0;
+        transition: color 0.25s ease;
+      }
+      .rail-q.active b {
+        color: var(--q-color);
+      }
+      .rail-months {
+        display: flex;
+        gap: 0.4rem;
+      }
+      .rail-months span {
+        opacity: 0.65;
+      }
+
+      /* ---------- Quarter sections ---------- */
+      .quarters {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem 6vw 8rem;
+      }
+
+      .qsection {
+        padding: 5.5rem 0;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 3rem;
+      }
+      .qsection:first-child {
+        border-top: none;
+      }
+
+      .qhead {
+        position: relative;
+      }
+      .qhead-sticky {
+        position: sticky;
+        top: 150px;
+      }
+      .qbadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 3.6rem;
+        color: var(--q-color);
+        line-height: 1;
+      }
+      .qbadge small {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+        display: block;
+        margin-top: 0.6rem;
+      }
+      .qspan {
+        margin-top: 1.1rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+      }
+      .qbar {
+        margin-top: 1.4rem;
+        width: 46px;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--q-color);
+      }
+
+      .qgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.4rem;
+      }
+
+      .mcol {
+        background: var(--paper-raise);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1.6rem 1.5rem 1.7rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .mcol::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--q-color);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      .mcol:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px -20px rgba(11, 61, 58, 0.35);
+        border-color: var(--q-color);
+      }
+      .mcol .month {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--ink);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .mcol .month::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--q-color);
+      }
+      .mcol ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.68rem;
+      }
+      .mcol li {
+        font-size: 0.92rem;
+        line-height: 1.42;
+        color: var(--ink-soft);
+        padding-left: 0.85rem;
+        position: relative;
+      }
+      .mcol li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.5em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--q-color);
+        opacity: 0.55;
+      }
+      .mcol li strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .mcol li ul {
+        margin-top: 0.5rem;
+        gap: 0.5rem;
+      }
+      .mcol li ul li {
+        font-size: 0.85rem;
+        opacity: 0.9;
+      }
+
+      /* per-quarter color binding */
+      .qsection[data-q="1"] {
+        --q-color: var(--q1);
+      }
+      .qsection[data-q="2"] {
+        --q-color: var(--q2);
+      }
+      .qsection[data-q="3"] {
+        --q-color: var(--q3);
+      }
+      .qsection[data-q="4"] {
+        --q-color: var(--q4);
+      }
+
+      /* ---------- Footnote ---------- */
+      .footnote {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 6vw 6rem;
+      }
+      .footnote-card {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        background: var(--teal-deep);
+        color: #eaf3f1;
+        padding: 1.6rem 2rem;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .footnote-card .icon {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .footnote-card b {
+        color: #fff;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2.5rem 6vw 3.5rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      @media (max-width: 980px) {
+        .qsection {
+          grid-template-columns: 1fr;
+          gap: 1.6rem;
+        }
+        .qhead-sticky {
+          position: static;
+        }
+        .qgrid {
+          grid-template-columns: 1fr;
+        }
+        .rail-months {
+          display: none;
+        }
+        .brandmark {
+          width: 120px;
+          height: 120px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brandmark">
+      <svg viewBox="0 0 190 190">
+        <defs>
+          <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B3D3A" />
+            <stop offset="100%" stop-color="#1F9E8F" />
+          </linearGradient>
+          <linearGradient id="gradB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B0904D" />
+            <stop offset="100%" stop-color="#5F7A3D" />
+          </linearGradient>
+        </defs>
+        <polygon
+          points="190,0 190,140 50,0"
+          fill="url(#gradA)"
+          opacity="0.95"
+        />
+        <polygon
+          points="190,20 190,120 90,20"
+          fill="url(#gradB)"
+          opacity="0.85"
+        />
+      </svg>
+    </div>
+
+    <header>
+      
+      <img src="logo.png" style="width: 30%; min-width: 250px; margin-bottom: 30px" />
+      
+      <div class="kicker">
+        <span class="dot"></span
+        ><span class="eyebrow"
+          >Warba Insurance &amp; Reinsurance · Roadmap FY2026</span
+        >
+      </div>
+      <h1>HR &amp; Admin, Gov PR <span>Deliverables</span></h1>
+      <p class="sub">
+        A quarter-by-quarter view of the people, process and compliance
+        workstreams planned across 2026 — scroll to move through the year.
+      </p>
+      <div class="header-meta">
+        <div class="meta-item">
+          <div class="num">04</div>
+          <div class="lbl">Quarters mapped</div>
+        </div>
+        <div class="meta-item">
+          <div class="num">12</div>
+          <div class="lbl">Months of cadence</div>
+        </div>
+        <div class="meta-item">
+          <div class="num">40+</div>
+          <div class="lbl">Deliverables tracked</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="rail-wrap">
+      <div class="rail">
+        <div class="rail-track">
+          <div class="rail-fill" id="railFill"></div>
+          <div class="rail-dot" id="railDot"></div>
+        </div>
+        <div class="rail-labels">
+          <div class="rail-q" data-q="1" style="--q-color: var(--q1)">
+            <b>Q1</b>
+            <div class="rail-months">
+              <span>Jan</span><span>Feb</span><span>Mar</span>
+            </div>
+          </div>
+          <div class="rail-q" data-q="2" style="--q-color: var(--q2)">
+            <b>Q2</b>
+            <div class="rail-months">
+              <span>Apr</span><span>May</span><span>Jun</span>
+            </div>
+          </div>
+          <div class="rail-q" data-q="3" style="--q-color: var(--q3)">
+            <b>Q3</b>
+            <div class="rail-months">
+              <span>Jul</span><span>Aug</span><span>Sep</span>
+            </div>
+          </div>
+          <div class="rail-q" data-q="4" style="--q-color: var(--q4)">
+            <b>Q4</b>
+            <div class="rail-months">
+              <span>Oct</span><span>Nov</span><span>Dec</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="quarters">
+      <section class="qsection" data-q="1">
+        <div class="qhead">
+          <div class="qhead-sticky">
+            <div class="qbadge">Q1<small>Jan — Mar</small></div>
+            <div class="qspan">Foundation &amp; planning</div>
+            <div class="qbar"></div>
+          </div>
+        </div>
+        <div class="qgrid">
+          <div class="mcol">
+            <div class="month">January</div>
+            <ul>
+              <li>EOY Performance Appraisals</li>
+              <li>Manpower Planning (budgets)</li>
+              <li>TNA &amp; Training Plan</li>
+              <li>HRA Document revision</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">February</div>
+            <ul>
+              <li>Annual Salary Review (ASR)</li>
+              <li>Bonus incentive</li>
+              <li>Kuwaitization plan</li>
+              <li>Passport validity</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">March</div>
+            <ul>
+              <li>Emp engagement event</li>
+              <li>Revision and sign off JDs</li>
+              <li>Health &amp; Safety review</li>
+              <li>Internal SLII training</li>
+              <li>People Awards (Long Service)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="qsection" data-q="2">
+        <div class="qhead">
+          <div class="qhead-sticky">
+            <div class="qbadge">Q2<small>Apr — Jun</small></div>
+            <div class="qspan">Talent &amp; readiness</div>
+            <div class="qbar"></div>
+          </div>
+        </div>
+        <div class="qgrid">
+          <div class="mcol">
+            <div class="month">April</div>
+            <ul>
+              <li>HRA policies, procedures workflow</li>
+              <li>Internal SLII employee training</li>
+              <li>Fire inspection / Evacuation</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">May</div>
+            <ul>
+              <li>C&amp;B PROCAPITA</li>
+              <li>Internship program</li>
+              <li>Graduate Program</li>
+              <li>Succession Plan review</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">June</div>
+            <ul>
+              <li>Emp engagement event</li>
+              <li>Health &amp; Well Being</li>
+              <li>People Awards (Long Service)</li>
+              <li>HR process training</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="qsection" data-q="3">
+        <div class="qhead">
+          <div class="qhead-sticky">
+            <div class="qbadge">Q3<small>Jul — Sep</small></div>
+            <div class="qspan">Mid-year &amp; infrastructure</div>
+            <div class="qbar"></div>
+          </div>
+        </div>
+        <div class="qgrid">
+          <div class="mcol">
+            <div class="month">July</div>
+            <ul>
+              <li>Mid Year Review (MYR)</li>
+              <li>Manpower Plan review</li>
+              <li>Management L&amp;D</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">August</div>
+            <ul>
+              <li>Facility Management Review</li>
+              <li>Leadership Training</li>
+              <li>Kuwaitization Plan review</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">September</div>
+            <ul>
+              <li>Emp engagement event</li>
+              <li>People Awards (Long Service)</li>
+              <li>HR process training</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="qsection" data-q="4">
+        <div class="qhead">
+          <div class="qhead-sticky">
+            <div class="qbadge">Q4<small>Oct — Dec</small></div>
+            <div class="qspan">Close-out &amp; next cycle</div>
+            <div class="qbar"></div>
+          </div>
+        </div>
+        <div class="qgrid">
+          <div class="mcol">
+            <div class="month">October</div>
+            <ul>
+              <li>Budget planning 2026</li>
+              <li>Workflow Process</li>
+              <li>L&amp;D Development review</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">November</div>
+            <ul>
+              <li>HRA Data analysis</li>
+              <li>2026 KPI &amp; Competency Objective Setting</li>
+              <li>Emp engagement event</li>
+            </ul>
+          </div>
+          <div class="mcol">
+            <div class="month">December</div>
+            <ul>
+              <li>EOY Performance Reviews</li>
+              <li>People Awards (Long Service)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="footnote">
+      <div class="footnote-card">
+        <div class="icon">✦</div>
+        <div>
+          Note — there will be <b>monthly employee engagement events</b> held in
+          collaboration with <b>WAPMED</b> throughout the year.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Warba Insurance &amp; Reinsurance — HR &amp; Admin, Gov PR · FY2026
+      Roadmap
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Header load-in
+      gsap
+        .timeline({ defaults: { ease: "power3.out" } })
+        .from(".kicker", { autoAlpha: 0, y: 14, duration: 0.6 })
+        .from("h1", { autoAlpha: 0, y: 26, duration: 0.8 }, "-=.35")
+        .from(".sub", { autoAlpha: 0, y: 18, duration: 0.7 }, "-=.5")
+        .from(
+          ".meta-item",
+          { autoAlpha: 0, y: 16, stagger: 0.12, duration: 0.6 },
+          "-=.4",
+        )
+        .from(".rail-wrap", { autoAlpha: 0, y: -10, duration: 0.6 }, "-=.3");
+
+      // Rail progress tied to whole document scroll
+      const railFill = document.getElementById("railFill");
+      const railDot = document.getElementById("railDot");
+      const railQs = gsap.utils.toArray(".rail-q");
+      const sections = gsap.utils.toArray(".qsection");
+
+      ScrollTrigger.create({
+        trigger: "main",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.4,
+        onUpdate: (self) => {
+          const pct = self.progress * 100;
+          railFill.style.width = pct + "%";
+          railDot.style.left = pct + "%";
+        },
+      });
+
+      sections.forEach((sec, i) => {
+        ScrollTrigger.create({
+          trigger: sec,
+          start: "top 55%",
+          end: "bottom 45%",
+          onEnter: () => setActive(i),
+          onEnterBack: () => setActive(i),
+        });
+      });
+
+      function setActive(i) {
+        railQs.forEach((q, idx) => q.classList.toggle("active", idx === i));
+      }
+
+      // Month card reveals
+      gsap.utils.toArray(".mcol").forEach((col) => {
+        gsap.from(col, {
+          autoAlpha: 0,
+          y: 34,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: col,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        });
+      });
+
+      // bullet stagger inside each card
+      gsap.utils.toArray(".mcol").forEach((col) => {
+        gsap.from(col.querySelectorAll("li"), {
+          autoAlpha: 0,
+          x: -10,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: col,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        });
+      });
+
+      // quarter badge parallax
+      gsap.utils.toArray(".qsection").forEach((sec) => {
+        const badge = sec.querySelector(".qbadge");
+        gsap.from(badge, {
+          autoAlpha: 0,
+          y: 24,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 70%",
+            toggleActions: "play none none reverse",
+          },
+        });
+        gsap.from(sec.querySelector(".qbar"), {
+          scaleX: 0,
+          transformOrigin: "left",
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 65%",
+            toggleActions: "play none none reverse",
+          },
+        });
+      });
+
+      // footnote card
+      gsap.from(".footnote-card", {
+        autoAlpha: 0,
+        y: 20,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".footnote-card",
+          start: "top 90%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    </script>
+  </body>
+</html>
